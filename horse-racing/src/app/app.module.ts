@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, provideZonelessChangeDetection } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
 import { ProgramComponent } from './program/program.component';
@@ -9,7 +9,6 @@ import { RaceServiceTestsComponent } from './test/race-service-tests/race-servic
 import { AddRaceModalComponent } from './add-race-modal/add-race-modal.component';
 import { ModalTemplateComponent } from './modal-template.component';
 import { DeleteRaceModalComponent } from './delete-race-modal/delete-race-modal.component';
-import { UiSwitchModule } from 'ngx-toggle-switch';
 
 @NgModule({
   declarations: [
@@ -25,9 +24,8 @@ import { UiSwitchModule } from 'ngx-toggle-switch';
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    UiSwitchModule,
   ],
-  providers: [],
+  providers: [provideZonelessChangeDetection()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

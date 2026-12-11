@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { RaceService } from 'src/app/race.service';
-import { Race } from 'src/app/race';
-import { Entry } from 'src/app/entry';
-import { Utilities } from 'src/app/utilities';
+import { RaceService } from '../../race.service';
+import { Race } from '../../race';
+import { Entry } from '../../entry';
+import { Utilities } from '../../utilities';
 
 
 @Component({
+  standalone: false,
   selector: 'app-race-service-tests',
   templateUrl: './race-service-tests.component.html',
   styleUrls: ['./race-service-tests.component.css']

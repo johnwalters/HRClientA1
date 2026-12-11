@@ -4,6 +4,7 @@ import { RaceService } from '../race.service';
 import { Router } from '@angular/router';
 
 @Component({
+  standalone: false,
   selector: 'app-add-race-modal',
   templateUrl: './add-race-modal.component.html',
   styleUrls: ['./add-race-modal.component.css']

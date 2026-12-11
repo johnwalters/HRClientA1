@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Race } from '../race';
 import { RaceService } from '../race.service';
 import { Utilities } from '../utilities';
@@ -6,16 +6,18 @@ import { MinutesToPost } from '../MinutesToPost';
 import { RaceModel } from '../models/raceModel';
 
 @Component({
+  standalone: false,
   selector: 'app-race-list',
   templateUrl: './race-list.component.html',
   styleUrls: ['./race-list.component.css']
 })
-export class RaceListComponent implements OnInit {
+export class RaceListComponent implements OnInit, OnDestroy {
+  private refreshTimer?: ReturnType<typeof setInterval>;
   currentTime: string;
   minutesToPostFirstRace: number;
   raceModels: RaceModel[];
 
-  constructor(private service: RaceService) {}
+  constructor(private service: RaceService, private changeDetector: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.currentTime = Utilities.getNowHHMMSSa();
@@ -48,9 +50,15 @@ export class RaceListComponent implements OnInit {
   }
 
   tickTock(): void {
-    setInterval(() => {
+    clearInterval(this.refreshTimer);
+    this.refreshTimer = setInterval(() => {
       this.refresh();
+      this.changeDetector.markForCheck();
     }, 10000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.refreshTimer);
   }
 
   refresh() {

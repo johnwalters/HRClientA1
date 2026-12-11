@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Entry } from '../entry';
 import { OddsManager } from '../oddsManager';
 import { OddsMethod } from '../oddsMethod';
@@ -14,12 +14,14 @@ import { MinutesToPost } from '../MinutesToPost';
 import { RaceModel } from '../models/raceModel';
 
 @Component({
+  standalone: false,
   selector: 'app-program',
   templateUrl: './program.component.html',
   styleUrls: ['./program.component.css']
 })
-export class ProgramComponent implements OnInit {
+export class ProgramComponent implements OnInit, OnDestroy {
 
+  private refreshTimer?: ReturnType<typeof setInterval>;
   race: Race;
   raceModel: RaceModel;
   track: Track;
@@ -37,6 +39,7 @@ export class ProgramComponent implements OnInit {
     private raceService: RaceService,
     private trackService: TrackService,
     private route: ActivatedRoute,
+    private changeDetector: ChangeDetectorRef,
   ) { }
 
   ngOnInit() {
@@ -160,9 +163,16 @@ export class ProgramComponent implements OnInit {
   }
 
   tickTock(): void {
-    setInterval(() => {
+    clearInterval(this.refreshTimer);
+    this.refreshTimer = setInterval(() => {
       this.refresh();
+      this.changeDetector.markForCheck();
     }, 10000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.refreshTimer);
+    this.parameterSubscription?.unsubscribe();
   }
 
   refresh() {

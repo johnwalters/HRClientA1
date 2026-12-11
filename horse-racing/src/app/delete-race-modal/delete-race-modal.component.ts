@@ -3,6 +3,7 @@ import { Race } from '../race';
 import { RaceService } from '../race.service';
 
 @Component({
+  standalone: false,
   selector: 'app-delete-race-modal',
   templateUrl: './delete-race-modal.component.html',
   styleUrls: ['./delete-race-modal.component.css']

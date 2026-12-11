@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DeleteRaceModalComponent } from './delete-race-modal.component';
 
@@ -6,12 +6,12 @@ describe('DeleteRaceModalComponent', () => {
   let component: DeleteRaceModalComponent;
   let fixture: ComponentFixture<DeleteRaceModalComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [ DeleteRaceModalComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DeleteRaceModalComponent);

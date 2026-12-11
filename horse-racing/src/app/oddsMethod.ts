@@ -1,5 +1,4 @@
 import { Entry } from './entry';
-import * as _ from 'underscore';
 import { OddsMethodItem } from './oddsMethodItem';
 import { KeyedCollection } from './keyedCollection';
 
@@ -22,13 +21,17 @@ export class OddsMethod {
       this.items.push(new OddsMethodItem(entry));
     }
     // sort, note top 6
-    const self = this;
-    this.items = _.sortBy(this.items, function(item: OddsMethodItem) {
+    const sortKey = (item: OddsMethodItem): string => {
       if (!item.entry.fiveMinuteOdds) return '999.99';
       if (!item.entry.fiveMinuteOdds.actual) return '999.99';
       // tslint:disable-next-line:max-line-length
       const sortable = item.entry.fiveMinuteOdds.actual.toLocaleString('en', {minimumIntegerDigits: 5, minimumFractionDigits: 2, useGrouping: false});
       return sortable;
+    };
+    this.items.sort((a, b) => {
+      const left = sortKey(a);
+      const right = sortKey(b);
+      return left < right ? -1 : left > right ? 1 : 0;
     });
     let top6Index = 1;
     let isFavoriteNoted = false;

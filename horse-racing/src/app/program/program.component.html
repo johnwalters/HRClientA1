@@ -25,13 +25,13 @@
             {{raceModel.minutesToPost}}
             <span class="btn-container">
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1 "
+                  class="btn btn-sm btn-outline-secondary ms-1 "
                   (click)="incrementMtp()"
                 >
                   <i class="fas fa-plus"></i></button
                 >
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1"
+                  class="btn btn-sm btn-outline-secondary ms-1"
                   (click)="decrementMtp()"
                 >
                   <i class="fas fa-minus"></i>
@@ -41,7 +41,7 @@
   </div>
 <!-- <div class="row">
 
-  <div class="col text-right mr-1">
+  <div class="col text-end me-1">
     <button class="btn btn-sm btn-outline-danger  " (click)="testSetup()">
       Test Data
     </button>
@@ -70,10 +70,10 @@
       >
         <td>
           <span class="saddle-cloth" [ngClass]="getSaddleClothClass(entry.postNumber)">{{ entry.postNumber }}</span>
-          <span class="ml-1">
+          <span class="ms-1">
             <input type="checkbox" *ngIf="enableScratches" [(ngModel)]="entry.isScratched" (click)="toggleIsScratched(entry)" >
-            <span *ngIf="enableScratches && !entry.isScratched" class="scratched-heading-unscratched text-sm font-weight-light  ml-1">Scr</span>
-            <span *ngIf="entry.isScratched" class="scratched-heading-scratched text-sm   ml-1">SCRATCHED</span>
+            <span *ngIf="enableScratches && !entry.isScratched" class="scratched-heading-unscratched text-sm fw-light  ms-1">Scr</span>
+            <span *ngIf="entry.isScratched" class="scratched-heading-scratched text-sm   ms-1">SCRATCHED</span>
           </span>
         </td>
         <td>
@@ -93,7 +93,7 @@
             'btn-class': entry.isClassGood,
             'btn-outline-secondary': !entry.isClassGood
           }"
-          class="btn btn-sm ml-3 mr-3"
+          class="btn btn-sm ms-3 me-3"
           (click)="toggleClass(entry)"
         >
           C
@@ -123,13 +123,13 @@
             <div class="col">
               <span class="btn-container">
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1 "
+                  class="btn btn-sm btn-outline-secondary ms-1 "
                   (click)="incrementOdds(entry, true)"
                 >
                   <i class="fas fa-plus"></i></button
                 ><br />
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1"
+                  class="btn btn-sm btn-outline-secondary ms-1"
                   (click)="decrementOdds(entry, true)"
                 >
                   <i class="fas fa-minus"></i>
@@ -143,20 +143,20 @@
             <div class="col">
               <input
                 type="text"
-                class="odds ml-2"
+                class="odds ms-2"
                 [(ngModel)]="entry.oneMinuteOdds.displayed"
               />
             </div>
             <div class="col">
               <span class="btn-container">
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1 "
+                  class="btn btn-sm btn-outline-secondary ms-1 "
                   (click)="incrementOdds(entry, false)"
                 >
                   <i class="fas fa-plus"></i></button
                 ><br />
                 <button
-                  class="btn btn-sm btn-outline-secondary ml-1"
+                  class="btn btn-sm btn-outline-secondary ms-1"
                   (click)="decrementOdds(entry, false)"
                 >
                   <i class="fas fa-minus"></i>
@@ -168,7 +168,7 @@
 
         <td>
           <span
-            class="post-number ml-2 "
+            class="post-number ms-2 "
             *ngIf="oddsMethodItem(entry)"
             [class.trainer-odds-pick]="
               oddsMethodItem(entry).isBet && entry.isTrainerGood
@@ -190,7 +190,9 @@
   </div>
   <div class="col">
             <span class="m3-1 mb-1">Scratch Horses</span>
-            <ui-switch [(ngModel)]="enableScratches"></ui-switch>
+            <label class="form-check form-switch d-inline-block">
+              <input class="form-check-input" type="checkbox" role="switch" aria-label="Edit scratches" [(ngModel)]="enableScratches">
+            </label>
     </div>
   </div>
 

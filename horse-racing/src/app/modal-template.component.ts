@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-modal-template',
   template: `<button type="button" class="btn btn-info btn-lg" (click)="openModal()">click to open</button>
   <div class="backdrop" *ngIf="isOpen" ></div>
